@@ -112,7 +112,7 @@ if __name__ == "__main__":
     product_repo: GenericRepository[Product] = GenericRepository()
     widget = product_repo.create(Product(name="Widget", price=9.99))
 
-    assert product_repo.count() == 2 or product_repo.count() == 1
+    assert product_repo.count() == 1
     found_product = product_repo.get_by_id(widget.id)
     assert found_product is not None
     assert found_product.price == 9.99
